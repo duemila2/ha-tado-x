@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurazione Manuale Tado X",
+        "description": "Per evitare problemi di rate-limit, inserisci manualmente i token dalla Web App di Tado.\n\n**Come ottenere i token:**\n1. Apri [app.tado.com](https://app.tado.com) e fai login\n2. Apri gli **Strumenti per sviluppatori** (F12) -> scheda **Network**\n3. Clicca su una richiesta qualsiasi (es. `me` o `homes`)\n4. Cerca l'header **Authorization** (inizia con `Bearer ...`): quello è l'`Access Token` (copia solo la parte dopo 'Bearer ')\n5. Per il `Refresh Token`, cerca nel Local Storage o nella risposta di login (se riesci a catturarla)",
+        "data": {
+          "access_token": "Access Token (obbligatorio)",
+          "refresh_token": "Refresh Token (opzionale ma consigliato)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Aggiorna Token Tado X",
+        "description": "I tuoi token sono scaduti. Inserisci i nuovi token dalla Web App.",
+        "data": {
+          "access_token": "Nuovo Access Token",
+          "refresh_token": "Nuovo Refresh Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi all'API Tado",
+      "invalid_auth": "Credenziali non valide",
+      "unknown": "Errore sconosciuto",
+      "missing_token": "Token di accesso mancante",
+      "invalid_token": "Il token inserito non è valido o è scaduto. Riprova."
+    },
+    "abort": {
+      "already_configured": "Account già configurato",
+      "single_instance_allowed": "È consentita una sola configurazione di Tado X",
+      "reauth_successful": "Ri-autenticazione completata con successo.",
+      "reauth_entry_not_found": "Impossibile trovare la configurazione esistente."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Tado X",
+        "data": {
+          "update_interval": "Intervallo di aggiornamento (secondi)"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_temperature_offset": {
+      "name": "Imposta Offset Temperatura",
+      "description": "Imposta l'offset della temperatura per un dispositivo Tado X",
+      "fields": {
+        "offset": {
+          "name": "Offset Temperatura",
+          "description": "Offset in gradi Celsius (da -3.0 a 3.0)"
+        },
+        "home_id": {
+          "name": "ID Casa (opzionale)",
+          "description": "Opzionale. Sovrascrivi l'ID casa."
+        },
+        "device_serial": {
+          "name": "Seriale Dispositivo (opzionale)",
+          "description": "Opzionale. Sovrascrivi il seriale."
+        }
+      }
+    },
+    "get_device_info": {
+      "name": "Ottieni Info Dispositivi",
+      "description": "Ottieni informazioni sui dispositivi",
+      "fields": {
+        "home_id": {
+          "name": "ID Casa",
+          "description": "L'ID della casa"
+        }
+      }
+    },
+    "dump_rooms": {
+      "name": "Esporta JSON Stanze",
+      "description": "Esporta il JSON delle stanze nei log",
+      "fields": {
+        "home_id": {
+          "name": "ID Casa",
+          "description": "L'ID della casa"
+        },
+        "room_id": {
+          "name": "ID Stanza (opzionale)",
+          "description": "Filtra per ID stanza"
+        }
+      }
+    },
+    "configure_device_serial": {
+      "name": "Configura Seriale Dispositivo",
+      "description": "Configura il seriale per un'entità stanza",
+      "fields": {
+        "entity_id": {
+          "name": "ID Entità",
+          "description": "L'ID dell'entità sensore"
+        },
+        "device_serial": {
+          "name": "Seriale Dispositivo",
+          "description": "Il numero di serie"
+        }
+      }
+    },
+    "debug_roomsanddevices": {
+      "name": "Debug RoomsAndDevices",
+      "description": "Debug dell'endpoint roomsAndDevices",
+      "fields": {
+        "home_id": {
+          "name": "ID Casa",
+          "description": "L'ID della casa"
+        }
+      }
+    },
+    "trigger_reauth": {
+      "name": "Avvia Riautenticazione",
+      "description": "Avvia manualmente la riautenticazione"
+    }
+  }
+}

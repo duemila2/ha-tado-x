@@ -1,0 +1,108 @@
+# Tado X Services
+# This file defines the services available for the Tado X integration
+
+set_temperature_offset:
+  name: Set Temperature Offset
+  description: Set the temperature offset for a Tado X device
+  target:
+    entity:
+      domain: sensor
+  fields:
+    offset:
+      name: Temperature Offset
+      description: Temperature offset in degrees Celsius (-3.0 to 3.0)
+      required: true
+      selector:
+        number:
+          min: -3.0
+          max: 3.0
+          step: 0.1
+          unit_of_measurement: °C
+    home_id:
+      name: Home ID (optional)
+      description: Optional. Override home id. If omitted, it is resolved from the target entity.
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 999999
+          step: 1
+    device_serial:
+      name: Device Serial (optional)
+      description: Optional. Override device serial. If omitted, it is resolved from the target entity's room devices.
+      required: false
+      selector:
+        text:
+
+get_device_info:
+  name: Get Device Info
+  description: Get information about all devices in a home
+  fields:
+    home_id:
+      name: Home ID
+      description: The ID of the home
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 999999
+          step: 1
+
+dump_rooms:
+  name: Dump Rooms JSON
+  description: Dump rooms JSON (optionally a single room) to a persistent notification and logs
+  fields:
+    home_id:
+      name: Home ID
+      description: The ID of the home
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 999999
+          step: 1
+    room_id:
+      name: Room ID (optional)
+      description: Filter to a single room id
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 999999
+          step: 1
+
+configure_device_serial:
+  name: Configure Device Serial
+  description: Manually configure the device serial for a room entity (required for offset control)
+  fields:
+    entity_id:
+      name: Entity ID
+      description: The temperature sensor entity ID for the room
+      required: true
+      selector:
+        entity:
+          domain: sensor
+    device_serial:
+      name: Device Serial
+      description: The device serial number (e.g., VA0620261632)
+      required: true
+      selector:
+        text:
+
+debug_roomsanddevices:
+  name: Debug RoomsAndDevices
+  description: Debug service to dump the exact structure of roomsAndDevices endpoint
+  fields:
+    home_id:
+      name: Home ID
+      description: The ID of the home
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 999999
+          step: 1
+
+trigger_reauth:
+  name: Trigger Reauthentication
+  description: Manually trigger the reauthentication flow without removing the integration. Use this if authentication has expired or if you need to refresh your credentials.

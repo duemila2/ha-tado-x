@@ -1,0 +1,17 @@
+{
+  "domain": "tado_x",
+  "name": "Tado X Cloud Integration",
+  "version": "1.1.0",
+  "codeowners": ["@robertopalermo"],
+  "config_flow": true,
+  "icon": "mdi:thermostat",
+  "logo": "logo.png",
+  "dependencies": [],
+  "requirements": [
+    "requests>=2.25.0",
+    "aiohttp>=3.7.0"
+  ],
+  "iot_class": "cloud_polling",
+  "documentation": "https://github.com/robertopalermo/tado-homeassistant",
+  "issue_tracker": "https://github.com/robertopalermo/tado-homeassistant/issues"
+}
